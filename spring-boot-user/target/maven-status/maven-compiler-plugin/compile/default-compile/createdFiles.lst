@@ -1,0 +1,15 @@
+com/example/user/controller/UserController.class
+com/example/user/service/PermissionService.class
+com/example/user/config/SecurityConfig.class
+com/example/user/entity/User.class
+com/example/user/config/MyBatisPlusConfig.class
+com/example/user/entity/Role.class
+com/example/user/controller/PermissionController.class
+com/example/user/service/RoleService.class
+com/example/user/UserApplication.class
+com/example/user/service/UserService.class
+com/example/user/mapper/RoleMapper.class
+com/example/user/mapper/UserMapper.class
+com/example/user/entity/Permission.class
+com/example/user/mapper/PermissionMapper.class
+com/example/user/controller/RoleController.class

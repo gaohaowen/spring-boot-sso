@@ -1,0 +1,15 @@
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-user/src/main/java/com/example/user/mapper/RoleMapper.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-user/src/main/java/com/example/user/service/UserService.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-user/src/main/java/com/example/user/config/MyBatisPlusConfig.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-user/src/main/java/com/example/user/controller/PermissionController.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-user/src/main/java/com/example/user/mapper/PermissionMapper.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-user/src/main/java/com/example/user/controller/UserController.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-user/src/main/java/com/example/user/config/SecurityConfig.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-user/src/main/java/com/example/user/controller/RoleController.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-user/src/main/java/com/example/user/UserApplication.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-user/src/main/java/com/example/user/mapper/UserMapper.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-user/src/main/java/com/example/user/service/RoleService.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-user/src/main/java/com/example/user/service/PermissionService.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-user/src/main/java/com/example/user/entity/Role.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-user/src/main/java/com/example/user/entity/Permission.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-user/src/main/java/com/example/user/entity/User.java

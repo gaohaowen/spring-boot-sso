@@ -1,0 +1,16 @@
+com/example/book/controller/ReportController.class
+com/example/book/config/ResourceServerConfig.class
+com/example/book/entity/Borrow.class
+com/example/book/config/SecurityConfig.class
+com/example/book/entity/Book.class
+com/example/book/controller/CategoryController.class
+com/example/book/entity/Category.class
+com/example/book/mapper/BorrowMapper.class
+com/example/book/mapper/BookMapper.class
+com/example/book/BookApplication.class
+com/example/book/service/BookService.class
+com/example/book/mapper/CategoryMapper.class
+com/example/book/controller/BookController.class
+com/example/book/controller/BorrowController.class
+com/example/book/entity/Borrow$BorrowBuilder.class
+com/example/book/service/BorrowService.class

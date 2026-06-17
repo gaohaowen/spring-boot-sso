@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.book.mapper.BookMapper">
+
+    <!-- 减少可借库存 -->
+    <update id="decreaseAvailableStock">
+        UPDATE book
+        SET available_stock = available_stock - #{quantity},
+            update_time = NOW()
+        WHERE id = #{bookId}
+          AND available_stock >= #{quantity}
+          AND deleted = 0
+    </update>
+
+    <!-- 增加可借库存 -->
+    <update id="increaseAvailableStock">
+        UPDATE book
+        SET available_stock = available_stock + #{quantity},
+            update_time = NOW()
+        WHERE id = #{bookId}
+          AND deleted = 0
+    </update>
+
+</mapper>

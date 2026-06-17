@@ -1,0 +1,244 @@
+version: '3.8'
+
+# Docker Compose 配置文件
+# 用于部署 SSO 单点登录系统的所有服务
+
+services:
+  # ==================== 基础设施服务 ====================
+
+  # MySQL 8.0 数据库服务
+  mysql:
+    image: mysql:8.0
+    container_name: sso-mysql
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      # MySQL root 用户密码
+      MYSQL_ROOT_PASSWORD: root123456
+      # 默认字符集
+      MYSQL_CHARSET: utf8mb4
+      # 默认排序规则
+      MYSQL_COLLATION: utf8mb4_unicode_ci
+    volumes:
+      # 数据持久化
+      - mysql_data:/var/lib/mysql
+      # 初始化脚本
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+      # MySQL 配置文件
+      - ./mysql/my.cnf:/etc/mysql/conf.d/my.cnf
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+    networks:
+      - sso-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot123456"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis 7 缓存服务
+  redis:
+    image: redis:7-alpine
+    container_name: sso-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      # Redis 数据持久化
+      - redis_data:/data
+      # Redis 配置文件
+      - ./redis/redis.conf:/usr/local/etc/redis/redis.conf
+    command: redis-server /usr/local/etc/redis/redis.conf
+    networks:
+      - sso-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "redis123456", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ==================== 后端服务 ====================
+
+  # Spring Boot Auth 认证服务
+  spring-boot-auth:
+    build:
+      context: ../spring-boot-auth
+      dockerfile: Dockerfile
+    container_name: sso-auth
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      # 数据库配置
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/sso_auth?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root123456
+      # Redis 配置
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+      SPRING_REDIS_PASSWORD: redis123456
+      # JVM 参数
+      JAVA_OPTS: -Xms256m -Xmx512m
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - sso-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # Spring Boot User 用户服务
+  spring-boot-user:
+    build:
+      context: ../spring-boot-user
+      dockerfile: Dockerfile
+    container_name: sso-user
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      # 数据库配置
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/sso_user?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root123456
+      # Redis 配置
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+      SPRING_REDIS_PASSWORD: redis123456
+      # JVM 参数
+      JAVA_OPTS: -Xms256m -Xmx512m
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      spring-boot-auth:
+        condition: service_healthy
+    networks:
+      - sso-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # Spring Boot Book 图书服务
+  spring-boot-book:
+    build:
+      context: ../spring-boot-book
+      dockerfile: Dockerfile
+    container_name: sso-book
+    restart: always
+    ports:
+      - "8082:8082"
+    environment:
+      # 数据库配置
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/sso_book?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root123456
+      # Redis 配置
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+      SPRING_REDIS_PASSWORD: redis123456
+      # JVM 参数
+      JAVA_OPTS: -Xms256m -Xmx512m
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      spring-boot-auth:
+        condition: service_healthy
+    networks:
+      - sso-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8082/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # ==================== 前端服务 ====================
+
+  # React User 用户前端
+  react-user:
+    build:
+      context: ../../frontend/react-user
+      dockerfile: Dockerfile
+    container_name: sso-react-user
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - spring-boot-user
+      - spring-boot-auth
+    networks:
+      - sso-network
+
+  # React Book 图书前端
+  react-book:
+    build:
+      context: ../../frontend/react-book
+      dockerfile: Dockerfile
+    container_name: sso-react-book
+    restart: always
+    ports:
+      - "3001:80"
+    depends_on:
+      - spring-boot-book
+      - spring-boot-auth
+    networks:
+      - sso-network
+
+  # ==================== 网关服务 ====================
+
+  # Nginx 反向代理
+  nginx:
+    image: nginx:alpine
+    container_name: sso-nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # Nginx 配置文件
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      # SSL 证书目录（可选）
+      - ./nginx/ssl:/etc/nginx/ssl
+      # 静态资源目录
+      - ./nginx/html:/usr/share/nginx/html
+      # 日志目录
+      - ./nginx/logs:/var/log/nginx
+    depends_on:
+      - spring-boot-auth
+      - spring-boot-user
+      - spring-boot-book
+      - react-user
+      - react-book
+    networks:
+      - sso-network
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+# ==================== 网络配置 ====================
+networks:
+  sso-network:
+    driver: bridge
+    name: sso-network
+
+# ==================== 数据卷配置 ====================
+volumes:
+  mysql_data:
+    name: sso-mysql-data
+  redis_data:
+    name: sso-redis-data

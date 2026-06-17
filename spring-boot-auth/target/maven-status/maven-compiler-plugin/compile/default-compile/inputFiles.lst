@@ -1,0 +1,11 @@
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-auth/src/main/java/com/example/auth/config/SecurityConfig.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-auth/src/main/java/com/example/auth/controller/LoginController.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-auth/src/main/java/com/example/auth/repository/UserRepository.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-auth/src/main/java/com/example/auth/config/AuthorizationServerConfig.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-auth/src/main/java/com/example/auth/service/AuthService.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-auth/src/main/java/com/example/auth/entity/User.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-auth/src/main/java/com/example/auth/dto/LoginRequest.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-auth/src/main/java/com/example/auth/dto/LoginResponse.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-auth/src/main/java/com/example/auth/config/EncoderConfig.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-auth/src/main/java/com/example/auth/filter/JwtAuthenticationFilter.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-auth/src/main/java/com/example/auth/AuthApplication.java

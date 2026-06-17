@@ -1,0 +1,15 @@
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-book/src/main/java/com/example/book/BookApplication.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-book/src/main/java/com/example/book/config/SecurityConfig.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-book/src/main/java/com/example/book/mapper/BookMapper.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-book/src/main/java/com/example/book/controller/BorrowController.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-book/src/main/java/com/example/book/mapper/CategoryMapper.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-book/src/main/java/com/example/book/config/ResourceServerConfig.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-book/src/main/java/com/example/book/controller/CategoryController.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-book/src/main/java/com/example/book/entity/Category.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-book/src/main/java/com/example/book/controller/ReportController.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-book/src/main/java/com/example/book/entity/Borrow.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-book/src/main/java/com/example/book/service/BookService.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-book/src/main/java/com/example/book/entity/Book.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-book/src/main/java/com/example/book/mapper/BorrowMapper.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-book/src/main/java/com/example/book/controller/BookController.java
+/Users/gaohaowen/ai_completion/backend/spring-boot-sso/spring-boot-book/src/main/java/com/example/book/service/BorrowService.java
